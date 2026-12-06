@@ -1,0 +1,15 @@
+import client from './client';
+export const listBookings = (params) => client.get('/bookings', { params }).then((r) => r.data.data);
+export const getBooking = (id) => client.get(`/bookings/${id}`).then((r) => r.data.data);
+export const bookingAction = (id, action, payload) => client.post(`/bookings/${id}/actions/${action}`, payload).then((r) => r.data.data);
+export const submitProof = (id, payload) => client.post(`/bookings/${id}/proof`, payload).then((r) => r.data.data);
+export const getProof = (id) => client.get(`/bookings/${id}/proof`).then((r) => r.data.data);
+export const getTracking = (id) => client.get(`/bookings/${id}/tracking`).then((r) => r.data.data);
+export const sendLocationPing = (id, payload) => client.post(`/bookings/${id}/location`, payload).then((r) => r.data.data);
+export const codCollect = (id, amount) => client.post(`/bookings/${id}/cod/collect`, { amount }).then((r) => r.data.data);
+export const codConfirm = (id) => client.post(`/bookings/${id}/cod/confirm`).then((r) => r.data);
+export const submitReview = (id, payload) => client.post(`/bookings/${id}/review`, payload).then((r) => r.data.data);
+export const listAdditionalCharges = (bookingId) => client.get(`/bookings/${bookingId}/additional-charges`).then((r) => r.data.data.items);
+export const requestAdditionalCharge = (bookingId, payload) => client.post(`/bookings/${bookingId}/additional-charges`, payload).then((r) => r.data.data);
+export const respondToAdditionalCharge = (chargeId, payload) => client.post(`/additional-charges/${chargeId}/respond`, payload).then((r) => r.data.data);
+export const markChargeCollected = (chargeId) => client.post(`/additional-charges/${chargeId}/collected`).then((r) => r.data.data);

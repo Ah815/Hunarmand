@@ -1,0 +1,18 @@
+import client from './client';
+export const searchVendors = (params) => client.get('/vendors', { params }).then((r) => r.data.data);
+export const getVendor = (id) => client.get(`/vendors/${id}`).then((r) => r.data.data);
+export const getVendorPortfolio = (id) => client.get(`/vendors/${id}/portfolio`).then((r) => r.data.data.items);
+export const getVendorReviews = (id, params) => client.get(`/vendors/${id}/reviews`, { params }).then((r) => r.data.data);
+export const getMyVendorProfile = () => client.get('/vendors/me').then((r) => r.data.data);
+export const saveVendorProfile = (payload) => client.post('/vendors/profile', payload).then((r) => r.data.data);
+export const submitVerification = (payload) => client.post('/vendors/verification', payload).then((r) => r.data.data);
+export const setAvailability = (isOnline) => client.patch('/vendors/me/availability', { isOnline }).then((r) => r.data.data);
+export const savePayoutAccount = (payload) => client.put('/vendors/me/payout-account', payload).then((r) => r.data.data);
+export const getEarnings = () => client.get('/vendors/me/earnings').then((r) => r.data.data);
+export const listMyPortfolio = () => client.get('/vendors/me/portfolio').then((r) => r.data.data.items);
+export const addPortfolioItem = (payload) => client.post('/vendors/me/portfolio', payload).then((r) => r.data.data);
+export const removePortfolioItem = (id) => client.delete(`/vendors/me/portfolio/${id}`).then((r) => r.data);
+export const listMyServices = () => client.get('/vendors/me/services').then((r) => r.data.data.items);
+export const createService = (payload) => client.post('/vendors/me/services', payload).then((r) => r.data.data);
+export const updateService = (id, payload) => client.patch(`/vendors/me/services/${id}`, payload).then((r) => r.data.data);
+export const listCategories = () => client.get('/categories').then((r) => r.data.data.items);

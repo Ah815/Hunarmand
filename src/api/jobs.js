@@ -1,0 +1,11 @@
+import client from './client';
+export const createJob = (payload) => client.post('/jobs', payload).then((r) => r.data.data);
+export const listMyJobs = (params) => client.get('/jobs', { params }).then((r) => r.data.data);
+export const getJob = (id) => client.get(`/jobs/${id}`).then((r) => r.data.data);
+export const updateJob = (id, payload) => client.patch(`/jobs/${id}`, payload).then((r) => r.data.data);
+export const cancelJob = (id) => client.post(`/jobs/${id}/cancel`).then((r) => r.data);
+export const listQuotes = (jobId, params) => client.get(`/jobs/${jobId}/quotes`, { params }).then((r) => r.data.data.items);
+export const submitQuote = (jobId, payload) => client.post(`/jobs/${jobId}/quotes`, payload).then((r) => r.data.data);
+export const reviseQuote = (quoteId, payload) => client.patch(`/quotes/${quoteId}`, payload).then((r) => r.data.data);
+export const withdrawQuote = (quoteId) => client.delete(`/quotes/${quoteId}`).then((r) => r.data);
+export const acceptQuote = (quoteId) => client.post(`/quotes/${quoteId}/accept`, {}, { headers: { 'Idempotency-Key': `accept-${quoteId}` } }).then((r) => r.data.data);

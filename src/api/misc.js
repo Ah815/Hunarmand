@@ -1,0 +1,14 @@
+import client from './client';
+export const getPublicSettings = () => client.get('/settings/public').then((r) => r.data.data);
+export const listNotifications = (params) => client.get('/notifications', { params }).then((r) => r.data.data);
+export const markAllNotificationsRead = () => client.post('/notifications/read-all').then((r) => r.data);
+export const registerDevice = (payload) => client.post('/devices', payload).then((r) => r.data);
+export const unregisterDevice = (token) => client.delete(`/devices/${token}`).then((r) => r.data);
+export const listAddresses = () => client.get('/addresses').then((r) => r.data.data.items);
+export const createAddress = (payload) => client.post('/addresses', payload).then((r) => r.data.data);
+export const deleteAddress = (id) => client.delete(`/addresses/${id}`).then((r) => r.data);
+export const openDispute = (payload) => client.post('/disputes', payload).then((r) => r.data.data);
+export const listMyDisputes = () => client.get('/disputes').then((r) => r.data.data.items);
+export const getDispute = (id) => client.get(`/disputes/${id}`).then((r) => r.data.data);
+export const respondToDispute = (id, text) => client.post(`/disputes/${id}/respond`, { text }).then((r) => r.data.data);
+export const submitComplaint = (payload) => client.post('/complaints', payload).then((r) => r.data);

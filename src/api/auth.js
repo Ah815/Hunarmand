@@ -1,0 +1,10 @@
+import client from './client';
+export const registerCustomer = (payload) => client.post('/auth/register/customer', payload).then((r) => r.data.data);
+export const registerVendor = (payload) => client.post('/auth/register/vendor', payload).then((r) => r.data.data);
+export const login = (payload) => client.post('/auth/login', payload).then((r) => r.data.data);
+export const logout = (refreshToken) => client.post('/auth/logout', { refreshToken }).then((r) => r.data);
+export const logoutAll = () => client.post('/auth/logout-all').then((r) => r.data);
+export const me = () => client.get('/auth/me').then((r) => r.data.data.user);
+export const changePassword = (payload) => client.post('/auth/change-password', payload).then((r) => r.data.data);
+export const deleteAccount = (password) => client.post('/auth/delete-account', { password }).then((r) => r.data);
+export const resetPassword = (payload) => client.post('/auth/forgot-password/reset', payload).then((r) => r.data);
